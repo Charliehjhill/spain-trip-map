@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spain Trip Map – Málaga, Seville, Granada</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+ integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<style>
+  #map { width: 100%; height: 92vh; }
+  .legend { background: white; padding: 6px 8px; font: 14px/16px Arial; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+ integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+var map = L.map('map').setView([37.2, -4.3], 7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+var redIcon = new L.Icon({iconUrl: 'https://maps.gstatic.com/intl/en_us/mapfiles/markers2/measle.png', iconSize:[7,7]});
+var yellowIcon = new L.Icon({iconUrl: 'https://maps.gstatic.com/intl/en_us/mapfiles/markers2/marker.png', iconSize:[20,34]});
+var blueIcon = new L.Icon({iconUrl: 'https://maps.gstatic.com/intl/en_us/mapfiles/marker_blue.png', iconSize:[20,34]});
+var greenIcon = new L.Icon({iconUrl: 'https://maps.gstatic.com/intl/en_us/mapfiles/marker_green.png', iconSize:[20,34]});
+
+var layers = {
+  "Attractions (red)": L.layerGroup().addTo(map),
+  "Hidden Gems (yellow)": L.layerGroup().addTo(map),
+  "Authentic Restaurants (green)": L.layerGroup().addTo(map),
+  "Top Restaurants (blue)": L.layerGroup().addTo(map),
+  "Cafes - Breakfast (purple)": L.layerGroup().addTo(map)
+};
+
+var allMarkers = [];
+
+L.marker([36.7236, -4.4154], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Alcazaba de M\u00e1laga</b><br/>M\u00e1laga - Attraction");
+allMarkers.push([36.7236, -4.4154]);
+
+L.marker([36.726, -4.406], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Castillo de Gibralfaro</b><br/>M\u00e1laga - Attraction");
+allMarkers.push([36.726, -4.406]);
+
+L.marker([36.7239, -4.4183], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Picasso Museum M\u00e1laga</b><br/>M\u00e1laga - Attraction");
+allMarkers.push([36.7239, -4.4183]);
+
+L.marker([36.752, -4.438], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Jard\u00edn Bot\u00e1nico La Concepci\u00f3n</b><br/>M\u00e1laga - Attraction");
+allMarkers.push([36.752, -4.438]);
+
+L.marker([36.7195, -4.4099], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Playa de la Malagueta</b><br/>M\u00e1laga - Attraction");
+allMarkers.push([36.7195, -4.4099]);
+
+L.marker([36.5953, -4.5736], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Castillo de Colomares (Benalm\u00e1dena)</b><br/>M\u00e1laga - Hidden Gem");
+allMarkers.push([36.5953, -4.5736]);
+
+L.marker([36.7198, -4.4128], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Muelle Uno (Port Promenade)</b><br/>M\u00e1laga - Extra");
+allMarkers.push([36.7198, -4.4128]);
+
+L.marker([36.7191, -4.4232], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Mercado Central de Atarazanas</b><br/>M\u00e1laga - Extra");
+allMarkers.push([36.7191, -4.4232]);
+
+L.marker([36.7199, -4.4219], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Calle Larios</b><br/>M\u00e1laga - Extra");
+allMarkers.push([36.7199, -4.4219]);
+
+L.marker([37.3831, -5.9903], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Real Alc\u00e1zar de Sevilla</b><br/>Seville - Attraction");
+allMarkers.push([37.3831, -5.9903]);
+
+L.marker([37.386, -5.992], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Seville Cathedral</b><br/>Seville - Attraction");
+allMarkers.push([37.386, -5.992]);
+
+L.marker([37.3861, -5.9928], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>La Giralda</b><br/>Seville - Attraction");
+allMarkers.push([37.3861, -5.9928]);
+
+L.marker([37.3772, -5.9869], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Plaza de Espa\u00f1a</b><br/>Seville - Attraction");
+allMarkers.push([37.3772, -5.9869]);
+
+L.marker([37.3838, -6.003], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Triana (Barrio & Market)</b><br/>Seville - Attraction");
+allMarkers.push([37.3838, -6.003]);
+
+L.marker([37.3925, -5.9919], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Setas de Sevilla (Metropol Parasol)</b><br/>Seville - Attraction");
+allMarkers.push([37.3925, -5.9919]);
+
+L.marker([37.3924, -5.9951], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Casa de la Memoria (Flamenco)</b><br/>Seville - Extra");
+allMarkers.push([37.3924, -5.9951]);
+
+L.marker([37.3869, -5.9896], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>La Carboner\u00eda (Flamenco)</b><br/>Seville - Extra");
+allMarkers.push([37.3869, -5.9896]);
+
+L.marker([37.398, -5.984], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Convento de Santa Paula</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.398, -5.984]);
+
+L.marker([37.3837, -5.9899], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Hospital de los Venerables</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.3837, -5.9899]);
+
+L.marker([37.3836, -5.9866], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Callej\u00f3n del Agua & Jardines de Murillo</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.3836, -5.9866]);
+
+L.marker([37.403, -6.008], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>CAAC \u2013 Monasterio de la Cartuja</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.403, -6.008]);
+
+L.marker([37.3992, -5.989], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Mercado de Feria</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.3992, -5.989]);
+
+L.marker([37.3971, -5.9925], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Alameda de H\u00e9rcules</b><br/>Seville - Extra");
+allMarkers.push([37.3971, -5.9925]);
+
+L.marker([37.3846, -5.9992], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Hospital de la Caridad</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.3846, -5.9992]);
+
+L.marker([37.3924, -5.9919], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Antiquarium (under Setas)</b><br/>Seville - Hidden Gem");
+allMarkers.push([37.3924, -5.9919]);
+
+L.marker([37.1761, -3.5881], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Alhambra</b><br/>Granada - Attraction");
+allMarkers.push([37.1761, -3.5881]);
+
+L.marker([37.1791, -3.584], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Generalife</b><br/>Granada - Attraction");
+allMarkers.push([37.1791, -3.584]);
+
+L.marker([37.181, -3.592], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Albaic\u00edn</b><br/>Granada - Attraction");
+allMarkers.push([37.181, -3.592]);
+
+L.marker([37.1816, -3.5909], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Mirador de San Nicol\u00e1s</b><br/>Granada - Attraction");
+allMarkers.push([37.1816, -3.5909]);
+
+L.marker([37.1749, -3.5968], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Hammam Al \u00c1ndalus</b><br/>Granada - Extra");
+allMarkers.push([37.1749, -3.5968]);
+
+L.marker([37.1766, -3.5995], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Granada Cathedral</b><br/>Granada - Attraction");
+allMarkers.push([37.1766, -3.5995]);
+
+L.marker([37.1762, -3.5983], {icon: redIcon}).addTo(layers["Attractions (red)"]).bindPopup("<b>Royal Chapel (Capilla Real)</b><br/>Granada - Attraction");
+allMarkers.push([37.1762, -3.5983]);
+
+L.marker([37.179, -3.589], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Paseo de los Tristes</b><br/>Granada - Extra");
+allMarkers.push([37.179, -3.589]);
+
+L.marker([37.1759, -3.5996], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Alcaicer\u00eda Market</b><br/>Granada - Extra");
+allMarkers.push([37.1759, -3.5996]);
+
+L.marker([37.1798, -3.5927], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>El Ba\u00f1uelo (Arab Baths)</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1798, -3.5927]);
+
+L.marker([37.1707, -3.5949], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Carmen de los M\u00e1rtires</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1707, -3.5949]);
+
+L.marker([37.1902, -3.5859], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Ermita de San Miguel Alto</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1902, -3.5859]);
+
+L.marker([37.169, -3.607], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Huerta de San Vicente</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.169, -3.607]);
+
+L.marker([37.1751, -3.6002], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Corral del Carb\u00f3n</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1751, -3.6002]);
+
+L.marker([37.1783, -3.6038], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Monasterio de San Jer\u00f3nimo</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1783, -3.6038]);
+
+L.marker([37.1842, -3.5795], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Silla del Moro</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1842, -3.5795]);
+
+L.marker([37.1856, -3.5925], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Mirador de San Crist\u00f3bal</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1856, -3.5925]);
+
+L.marker([37.1769, -3.5916], {icon: yellowIcon}).addTo(layers["Hidden Gems (yellow)"]).bindPopup("<b>Mirador de la Churra</b><br/>Granada - Hidden Gem");
+allMarkers.push([37.1769, -3.5916]);
+
+L.marker([36.721, -4.4215], {icon: blueIcon}).addTo(layers["Top Restaurants (blue)"]).bindPopup("<b>El Pimpi</b><br/>M\u00e1laga - Top Restaurant<br/>Historic tapas bar, iconic");
+allMarkers.push([36.721, -4.4215]);
+
+L.marker([36.7228, -4.42], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Antigua Casa de Guardia</b><br/>M\u00e1laga - Authentic Restaurant<br/>Old wine bar, local wines");
+allMarkers.push([36.7228, -4.42]);
+
+L.marker([36.722, -4.422], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Casa Lola</b><br/>M\u00e1laga - Authentic Restaurant<br/>Pinchos and tapas (local favourite)");
+allMarkers.push([36.722, -4.422]);
+
+L.marker([36.7215, -4.423], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>La Tranca</b><br/>M\u00e1laga - Authentic Restaurant<br/>Lively tapas spot");
+allMarkers.push([36.7215, -4.423]);
+
+L.marker([36.722, -4.421], {icon: blueIcon}).addTo(layers["Cafes - Breakfast (purple)"]).bindPopup("<b>Caf\u00e9 Central (breakfast)</b><br/>M\u00e1laga - Cafe - Breakfast<br/>Popular breakfast spot, central");
+allMarkers.push([36.722, -4.421]);
+
+L.marker([37.3886, -5.9924], {icon: blueIcon}).addTo(layers["Top Restaurants (blue)"]).bindPopup("<b>El Rinconcillo</b><br/>Seville - Top Restaurant<br/>Oldest tapas bar in Seville");
+allMarkers.push([37.3886, -5.9924]);
+
+L.marker([37.3864, -5.9933], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Casa Morales</b><br/>Seville - Authentic Restaurant<br/>Historic family-run tapas bar");
+allMarkers.push([37.3864, -5.9933]);
+
+L.marker([37.388, -5.996], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Bodeguita Romero</b><br/>Seville - Authentic Restaurant<br/>Famous for montadito de pringa");
+allMarkers.push([37.388, -5.996]);
+
+L.marker([37.3876, -5.9928], {icon: blueIcon}).addTo(layers["Top Restaurants (blue)"]).bindPopup("<b>La Brunilda</b><br/>Seville - Top Restaurant<br/>Creative tapas, popular");
+allMarkers.push([37.3876, -5.9928]);
+
+L.marker([37.3899, -5.9929], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Bar Alfalfa</b><br/>Seville - Authentic Restaurant<br/>Small neighbourhood tapas bar");
+allMarkers.push([37.3899, -5.9929]);
+
+L.marker([37.3879, -5.9916], {icon: blueIcon}).addTo(layers["Cafes - Breakfast (purple)"]).bindPopup("<b>La Cacharreria (breakfast)</b><br/>Seville - Cafe - Breakfast<br/>Popular brunch/breakfast spot");
+allMarkers.push([37.3879, -5.9916]);
+
+L.marker([37.1768, -3.5988], {icon: blueIcon}).addTo(layers["Top Restaurants (blue)"]).bindPopup("<b>Bodegas Casta\u00f1eda</b><br/>Granada - Top Restaurant<br/>Classic tapas bar");
+allMarkers.push([37.1768, -3.5988]);
+
+L.marker([37.1765, -3.598], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>La Tana</b><br/>Granada - Authentic Restaurant<br/>Local tapas and wine");
+allMarkers.push([37.1765, -3.598]);
+
+L.marker([37.1762, -3.5975], {icon: greenIcon}).addTo(layers["Authentic Restaurants (green)"]).bindPopup("<b>Tocateja</b><br/>Granada - Authentic Restaurant<br/>Smaller tapas spot loved by locals");
+allMarkers.push([37.1762, -3.5975]);
+
+L.marker([37.1785, -3.598], {icon: blueIcon}).addTo(layers["Cafes - Breakfast (purple)"]).bindPopup("<b>Caf\u00e9 4 Gatos (breakfast)</b><br/>Granada - Cafe - Breakfast<br/>Good for morning coffee and pastries");
+allMarkers.push([37.1785, -3.598]);
+
+// Fit map to markers
+var bounds = L.latLngBounds(allMarkers);
+map.fitBounds(bounds);
+
+// Layer control
+L.control.layers(null, layers, {collapsed:false}).addTo(map);
+</script>
+</body>
+</html>
